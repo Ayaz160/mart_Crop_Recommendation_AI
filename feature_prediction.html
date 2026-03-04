@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Feature Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="feature-container">
+        <h1>🔁 Reverse Prediction</h1>
+        <p class="description">Enter a crop name to view the ideal soil and environmental conditions for its successful growth.</p>
+
+        <form method="POST" class="feature-form">
+            <input type="text" id="crop_name" name="crop_name" placeholder="e.g. rice, wheat, etc." required>
+            <button type="submit" class="predict-button">📊 Predict</button>
+        </form>
+
+        {% if result %}
+            {% if result.error %}
+                <p class="error">Error: {{ result.error }}</p>
+            {% else %}
+                <div class="prediction-box">
+                    <h2>Ideal Conditions for <u>{{ crop_name }}</u>:</h2>
+                    <ul>
+                        <li><strong>Nitrogen:</strong> {{ result.N }}</li>
+                        <li><strong>Phosphorus:</strong> {{ result.P }}</li>
+                        <li><strong>Potassium:</strong> {{ result.K }}</li>
+                        <li><strong>Temperature:</strong> {{ result.Temperature }} °C</li>
+                        <li><strong>Humidity:</strong> {{ result.Humidity }}%</li>
+                        <li><strong>pH:</strong> {{ result.pH }}</li>
+                    </ul>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="back-button">
+            <a href="/" class="back-link">⬅️ Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

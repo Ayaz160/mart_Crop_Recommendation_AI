@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="crop-container">
+        <h1>🌱 Top 5 Recommended Crops</h1>
+        <p class="description">These crops are predicted based on the current soil and environmental conditions with their respective success chances.</p>
+
+        {% if predictions %}
+            <div class="prediction-box">
+                <table class="prediction-table">
+                    <tr>
+                        <th>Crop</th>
+                        <th>Success Percentage</th>
+                    </tr>
+                    {% for crop, prob in predictions %}
+                    <tr>
+                        <td>{{ crop }}</td>
+                        <td>{{ prob }}%</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% else %}
+            <p class="no-data">No predictions available.</p>
+        {% endif %}
+
+        <form action="/crop-prediction" method="get" class="refresh-form">
+            <button type="submit" class="refresh-button">🔄 Refresh</button>
+        </form>
+
+        <div class="back-button">
+            <a href="/" class="back-link">⬅️ Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
